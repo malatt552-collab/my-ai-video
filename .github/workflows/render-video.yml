@@ -9,11 +9,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm ci || npm i
-      - run: npx remotion browser ensure
-      - run: npx remotion browser apt
-      - run: npx remotion render src/index.ts MyComp out/video.mp4 --gl=angle
+      - run: sudo apt-get update && sudo apt-get install -y chromium fonts-noto
+      - run: npx remotion render src/index.ts MyComp out/video.mp4 --gl=angle --browser-executable=/usr/bin/chromium
       - uses: actions/upload-artifact@v4
         with:
           name: out.mp4
