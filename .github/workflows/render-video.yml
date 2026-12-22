@@ -11,9 +11,13 @@ jobs:
         with:
           node-version: 22
       - run: npm ci || npm i
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends chromium xvfb fonts-liberation
       - run: |
-          printf '#!/bin/sh\nexec /usr/bin/chromium --no-sandbox --disable-setuid-sandbox --disable-dev-shm-usage --disable-gpu "$@"\n' > /tmp/chrome.sh
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends wget ca-certificates xvfb fonts-liberation
+          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
+      - run: |
+          printf '#!/bin/sh\nexec /usr/bin/google-chrome --headless=new --no-sandbox --disable-setuid-sandbox --disable-dev-shm-usage --disable-gpu "$@"\n' > /tmp/chrome.sh
           chmod +x /tmp/chrome.sh
           xvfb-run -a npx remotion render src/index.ts MyComp out/video.mp4 --gl=angle --browser-executable=/tmp/chrome.sh --concurrency=1
       - uses: actions/upload-artifact@v4
