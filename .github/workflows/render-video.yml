@@ -11,7 +11,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci || npm i
-      - run: sudo apt-get update && sudo apt-get install -y chromium fonts-noto xvfb
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends chromium xvfb fonts-liberation
       - run: xvfb-run -a npx remotion render src/index.ts MyComp out/video.mp4 --gl=angle --browser-executable=/usr/bin/chromium --concurrency=1
       - uses: actions/upload-artifact@v4
         with:
