@@ -5,21 +5,17 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/puppeteer/puppeteer:22.15.0
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends wget ca-certificates xvfb dbus-x11 fonts-liberation
-          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-          sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
-      - run: |
-          npx remotion compositions src/index.ts
-          dbus-run-session -- xvfb-run -a npx remotion render src/index.ts MyComp out/video.mp4 --gl=egl-angle --browser-executable=/usr/bin/google-chrome --concurrency=1 --log=verbose
+      - run: npx remotion render src/index.ts MyComp out/video.mp4 --concurrency=1 --log=verbose
       - uses: actions/upload-artifact@v4
         with:
           name: out.mp4
           path: out/video.mp4
+
