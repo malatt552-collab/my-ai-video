@@ -11,8 +11,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci || npm install
-      - run: sudo apt-get update && sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
-      - run: npx remotion render src/index.ts MyComp out/video.mp4 --concurrency=1 --log=verbose
+      - run: sudo apt-get update && sudo apt-get install -y chromium-browser dbus-x11 xvfb || sudo apt-get install -y chromium dbus-x11 xvfb
+      - run: dbus-run-session -- xvfb-run -a npx remotion render src/index.ts MyComp out/video.mp4 --concurrency=1 --gl=angle --log=verbose
       - uses: actions/upload-artifact@v4
         with:
           name: out.mp4
