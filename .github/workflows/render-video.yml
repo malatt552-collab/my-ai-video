@@ -1,3 +1,4 @@
+name: Render video
 on:
   workflow_dispatch:
 
@@ -9,8 +10,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npx remotion browser ensure
+      - run: npm ci || npm install
+      - run: sudo apt-get update && sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
       - run: npx remotion render src/index.ts MyComp out/video.mp4 --concurrency=1 --log=verbose
       - uses: actions/upload-artifact@v4
         with:
