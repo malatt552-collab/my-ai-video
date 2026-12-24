@@ -8,8 +8,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="MyComp"
         component={Stickman2D}
-        durationInFrames={150}
-        fps={30}
+        durationInFrames={720}
+        fps={24}
         width={1080}
         height={1920}
       />
