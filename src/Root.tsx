@@ -1,19 +1,19 @@
 import React from "react";
 import { Composition } from "remotion";
-import { TitleCard } from "./Video";
+import { Stickman2D } from "./Stickman2D";
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <Composition
-      id="MyComp"
-      component={TitleCard}
-      durationInFrames={150}
-      fps={30}
-      width={1080}
-      height={1920}
-      defaultProps={{
-        title: "Hello from AI + GitHub",
-      }}
-    />
+    <>
+      <Composition
+        id="MyComp"
+        component={Stickman2D}
+        durationInFrames={150}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+    </>
   );
 };
+
